@@ -1,95 +1,107 @@
-# AI Customer Sentiment & Business Insights Platform
+# AI Customer Sentiment & Business Insights
 
-A high-performance **FastAPI** web application with a modern **HTML5, CSS3, and JavaScript** dashboard. It uses a fine-tuned **DistilBERT** transformer model to classify customer sentiment, detect operational complaint themes, analyze batch CSV datasets, and synthesize actionable business intelligence.
-
----
-
-## Key Features
-
-- **Single Review Sentiment Prediction**: Real-time neural inference displaying predicted sentiment (Positive/Negative), confidence percentage, and class probability distributions.
-- **Batch CSV Analysis**: Drag-and-drop CSV dataset uploader supporting up to 50,000 reviews with automatic review column detection.
-- **Dynamic Data Visualizations**: Interactive sentiment doughnut distribution and confidence histogram powered by Chart.js.
-- **Complaint Theme Detection**: Automated keyword clustering for top friction categories (Shipping, Packaging, Battery/Power, Quality, Support, Pricing).
-- **Representative Negative Voice-of-Customer**: Direct sampling of critical negative feedback.
-- **AI Business Insights Synthesis**: Executive summaries analyzing situation health, operational urgency, root-cause pain points, and department action recommendations.
-- **CSV Data Export**: Instant download of classified datasets with model predictions and confidence scores.
-- **Model Benchmark Dashboard**: Visualization of fine-tuned Colab metrics (93.88% Accuracy, 94.20% Precision, 93.52% Recall, 93.86% F1).
-- **Interactive REST API**: Built-in Swagger/OpenAPI documentation at `/docs`.
+A high-performance **FastAPI** web application with a modern **HTML5, CSS3, and JavaScript** dashboard. Uses a fine-tuned **DistilBERT** transformer model to classify customer sentiment, detect complaint themes, analyze batch CSV datasets, and generate AI-powered business insights.
 
 ---
 
-## Architecture & Tech Stack
+## Quick Start (after cloning)
 
-```text
-customer-sentiment-ai/
-├── src/
-│   ├── __init__.py
-│   ├── model.py         # DistilBERT model loader with local/HuggingFace fallback
-│   ├── predictor.py     # Single & batch sequence classification inference
-│   ├── analytics.py     # Statistics, confidence distribution, theme extraction
-│   └── agent.py         # Rule-based business intelligence generator
-├── static/
-│   ├── index.html       # Single-page dashboard UI
-│   ├── css/
-│   │   └── styles.css   # Dark-mode glassmorphic design system
-│   └── js/
-│       └── app.js       # Asynchronous client, Chart.js graphs, file handling
-├── main.py              # FastAPI server & API endpoints
-├── sample_reviews.csv   # Demo reviews dataset
-├── requirements.txt     # Python dependencies
-└── README.md
-```
-
-### Backend
-- **FastAPI** & **Uvicorn**
-- **PyTorch** & **Hugging Face Transformers**
-- **Pandas** & **NumPy**
-
-### Frontend
-- **HTML5** & **Vanilla CSS3** (Glassmorphism, CSS Custom Properties, Responsive Grid)
-- **Vanilla JavaScript** (ES6+, Fetch API, FileReader API)
-- **Chart.js** & **FontAwesome 6**
-
----
-
-## Installation & Setup
-
-### 1. Install Dependencies
 ```bash
+# 1. Clone the repository
+git clone https://github.com/saivarma77/customer-review.git
+
+# 2. Enter the project folder
+cd customer-review
+
+# 3. Install dependencies
 pip install -r requirements.txt
+
+# 4. Run the app
+uvicorn main:app --reload --port 8080
 ```
 
-### 2. (Optional) Place Fine-Tuned Weights
-If you trained custom weights in Google Colab, copy your model artifacts into `models/sentiment_model/`:
-- `config.json`
-- `model.safetensors`
-- `tokenizer.json`
-- `tokenizer_config.json`
+Open your browser at: **http://127.0.0.1:8080**
 
-*(Note: If no local weights are placed, the app automatically connects to the pre-trained SST-2 DistilBERT sentiment model with zero downtime.)*
+> **API Docs** available at: http://127.0.0.1:8080/docs
 
 ---
 
-## Running the Application
+## Features
 
-Start the FastAPI server:
+- **Single Review Analysis** — Real-time POSITIVE / NEGATIVE classification with confidence scores
+- **Batch CSV Upload** — Drag & drop CSV files, analyze up to 50,000 reviews at once
+- **Sentiment Charts** — Doughnut distribution & confidence histogram powered by Chart.js
+- **Complaint Theme Detection** — Auto-detects shipping, quality, battery, support issues
+- **Business Insights** — Executive situation report, recommended actions, urgency level
+- **CSV Export** — Download analyzed results with sentiment labels
+- **Model Performance Tab** — Fine-tuned DistilBERT benchmark (93.88% Accuracy)
 
-```bash
-uvicorn main:app --reload --port 8000
+---
+
+## Project Structure
+
 ```
-
-Open your browser and navigate to:
-- **Web App**: [http://localhost:8000](http://localhost:8000)
-- **Interactive API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+customer-review/
+├── main.py              ← FastAPI server & all API endpoints
+├── requirements.txt     ← Python dependencies
+├── sample_reviews.csv   ← Demo dataset for testing
+├── src/
+│   ├── model.py         ← DistilBERT loader (local or HuggingFace auto-fallback)
+│   ├── predictor.py     ← Single & batch sentiment inference
+│   ├── analytics.py     ← Stats, confidence bins, complaint theme extraction
+│   └── agent.py         ← Rule-based business insights generator
+└── static/
+    ├── index.html       ← Frontend dashboard UI
+    ├── css/styles.css   ← Dark glassmorphism design
+    └── js/app.js        ← Async client, charts, file handling
+```
 
 ---
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/predict/single` | Classify a single review text string |
-| `POST` | `/api/predict/batch` | Upload CSV and receive sentiment analysis, themes, & insights |
-| `GET` | `/api/model-info` | Retrieve model status, benchmarks, and configuration |
-| `GET` | `/api/download-sample` | Download the bundled `sample_reviews.csv` file |
-| `GET` | `/api/health` | Service health status |
+|--------|----------|-------------|
+| `POST` | `/api/predict/single` | Classify a single review |
+| `POST` | `/api/predict/batch` | Upload CSV for batch analysis |
+| `GET` | `/api/model-info` | Model status & eval metrics |
+| `GET` | `/api/download-sample` | Download `sample_reviews.csv` |
+| `GET` | `/api/health` | Health check |
+
+---
+
+## (Optional) Use Your Own Fine-Tuned Model
+
+Place your Colab-trained weights in `models/sentiment_model/`:
+
+```
+models/
+└── sentiment_model/
+    ├── config.json
+    ├── model.safetensors
+    ├── tokenizer.json
+    └── tokenizer_config.json
+```
+
+> If no local model is found, the app automatically uses the pre-trained **DistilBERT SST-2** model from HuggingFace — no extra setup needed.
+
+---
+
+## Model Performance
+
+| Metric | Score |
+|--------|-------|
+| Accuracy | 93.88% |
+| Precision | 94.20% |
+| Recall | 93.52% |
+| F1 Score | 93.86% |
+
+Trained on 20,000 Amazon reviews · Evaluated on 5,000 reviews · 2 epochs
+
+---
+
+## Tech Stack
+
+- **Backend** — FastAPI, Uvicorn, PyTorch, Hugging Face Transformers, Pandas
+- **Frontend** — HTML5, Vanilla CSS3, Vanilla JavaScript (ES6+), Chart.js, FontAwesome
+- **Model** — DistilBERT fine-tuned for binary sentiment classification
